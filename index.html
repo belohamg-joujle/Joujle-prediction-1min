@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prediction By JOUJLE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#020617,#0f172a);
+color:white;
+}
+
+#splashPage{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+#splashPage h1{color:#22c55e;font-size:32px;margin-bottom:10px;}
+#splashPage h3{margin-bottom:15px;}
+
+.loader{
+border:5px solid #0f172a;
+border-top:5px solid #22c55e;
+border-radius:50%;
+width:40px;
+height:40px;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+#loginPage{
+display:none;
+justify-content:center;
+align-items:center;
+height:100%;
+}
+
+.login-box{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+width:300px;
+text-align:center;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:2px solid #22c55e;
+text-align:center;
+}
+
+.login-box button{
+margin-top:12px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+#app{
+display:none;
+width:100%;
+flex-direction:column;
+align-items:center;
+}
+
+.card{
+width:92%;
+max-width:430px;
+padding:20px;
+border-radius:20px;
+background:rgba(30,41,59,0.92);
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(34,197,94,0.4);
+}
+
+h2{text-align:center;color:#22c55e;margin-bottom:15px;}
+
+.row{display:flex;gap:10px;}
+
+.team{flex:1;}
+
+.input-box{position:relative;margin-bottom:10px;}
+
+.input-box span{
+position:absolute;
+left:10px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.input-box input{
+width:100%;
+padding:10px 10px 10px 35px;
+border-radius:8px;
+border:none;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+input[type="number"], input[type="time"]{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:none;
+background:#0f172a;
+color:white;
+text-align:center;
+margin-top:5px;
+}
+
+button{
+margin-top:10px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg,#22c55e,#16a34a);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.reset{background:#ef4444;}
+
+.result{
+margin-top:15px;
+text-align:center;
+font-size:18px;
+color:#facc15;
+}
+</style>
+</head>
+
+<body>
+
+<div id="splashPage">
+<h1>WELCOME</h1>
+<h3>PREDICTION BAOLINA 1MIN</h3>
+<div class="loader"></div>
+<p>loading...</p>
+</div>
+
+<div id="loginPage">
+<div class="login-box">
+<h3>🔐 Login Secure</h3>
+<input type="password" id="code" placeholder="Ampidiro code">
+<button onclick="login()">Login</button>
+<p id="error" style="color:red;"></p>
+</div>
+</div>
+
+<div id="app">
+<div class="card">
+
+<h2>⚽ AI PREDICTION BY JOUJLE</h2>
+
+<div class="row">
+<div class="team">
+<div class="input-box">
+<span>⚽</span>
+<input type="text" id="team1" placeholder="Club gauche">
+</div>
+<input type="number" id="odds1" step="0.01" placeholder="Ex: 2.8">
+</div>
+
+<div class="team">
+<div class="input-box">
+<span>⚽</span>
+<input type="text" id="team2" placeholder="Club droite">
+</div>
+<input type="number" id="odds2" step="0.01" placeholder="Ex: 1.9">
+</div>
+</div>
+
+<input type="time" id="matchTime">
+
+<button onclick="predict()">🤖 AI Prediction</button>
+<button class="reset" onclick="resetForm()">🔄 Reset</button>
+
+<div class="result" id="result"></div>
+
+</div>
+</div>
+
+<script>
+
+window.onload = function(){
+setTimeout(function(){
+document.getElementById("splashPage").style.display="none";
+document.getElementById("loginPage").style.display="flex";
+},3000);
+};
+
+function login(){
+let code = document.getElementById("code").value.trim();
+let error = document.getElementById("error");
+
+if(code === "8793"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("app").style.display="flex";
+}else{
+error.innerText="❌ Code diso";
+}
+}
+
+function predict(){
+
+let t1 = document.getElementById("team1").value.trim();
+let t2 = document.getElementById("team2").value.trim();
+let o1 = parseFloat(document.getElementById("odds1").value);
+let o2 = parseFloat(document.getElementById("odds2").value);
+let time = document.getElementById("matchTime").value;
+let result = document.getElementById("result");
+
+if(!t1 || !t2 || !o1 || !o2){
+result.innerHTML="⚠️ Fenoy daholo!";
+return;
+}
+
+let p1 = 1 / o1;
+let p2 = 1 / o2;
+let total = p1 + p2;
+
+let prob1 = (p1 / total) * 100;
+let prob2 = (p2 / total) * 100;
+
+let winner = prob1 > prob2 ? t1 : t2;
+
+result.innerHTML =
+"⏰ Lera: " + (time || "tsy napetraka") +
+"<br>🏆 Mandresy: " + winner +
+"<br>📊 " + t1 + ": " + prob1.toFixed(2) + "%" +
+"<br>📊 " + t2 + ": " + prob2.toFixed(2) + "%";
+}
+
+function resetForm(){
+document.getElementById("team1").value="";
+document.getElementById("team2").value="";
+document.getElementById("odds1").value="";
+document.getElementById("odds2").value="";
+document.getElementById("matchTime").value="";
+document.getElementById("result").innerHTML="";
+}
+
+</script>
+
+</body>
+</html>
